@@ -4242,6 +4242,7 @@ test("recursive lazy with describe does not stack overflow", () => {
   const result = z.toJSONSchema(NodeSchema, { cycles: "ref", reused: "ref" });
   expect(result).toBeDefined();
   expect(result.$defs).toBeDefined();
+  expect(z.toJSONSchema(NodeSchema, { io: "input" }).$defs).toBeDefined();
 });
 
 test("__proto__ shape key is emitted as an own property", () => {

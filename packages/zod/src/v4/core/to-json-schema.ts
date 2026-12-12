@@ -780,7 +780,8 @@ function isTransforming(
 
   if (def.type === "array") return isTransforming(def.element, ctx);
   if (def.type === "set") return isTransforming(def.valueType, ctx);
-  if (def.type === "lazy") return isTransforming(def.getter(), ctx);
+  // the cached inner schema, since each getter() call builds fresh schemas `seen` never matches
+  if (def.type === "lazy") return isTransforming((_schema as schemas.$ZodLazy)._zod.innerType, ctx);
 
   if (
     def.type === "promise" ||
