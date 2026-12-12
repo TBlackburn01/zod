@@ -31,7 +31,7 @@ if (success !== `{"success":true,"data":{"name":"John Doe"}}`) {
 const failure = JSON.stringify(schema.safeParse({ name: 123 }));
 if (
   failure !==
-  '{"success":false,"error":{"name":"ZodError","message":"[\\n  {\\n    \\"expected\\": \\"string\\",\\n    \\"code\\": \\"invalid_type\\",\\n    \\"path\\": [\\n      \\"name\\"\\n    ],\\n    \\"message\\": \\"Entrée invalide : chaîne de caractères attendu, nombre reçu\\"\\n  }\\n]"}}'
+  '{"success":false,"issues":[{"expected":"string","code":"invalid_type","path":["name"],"message":"Entrée invalide : chaîne de caractères attendu, nombre reçu"}]}'
 ) {
   throw new Error();
 }
