@@ -263,18 +263,18 @@ describe("superRefine functionality", () => {
 
     expect(defaultContinue.safeParse("test")).toMatchInlineSnapshot(`
       {
-        "error": [ZodError: [
-        {
-          "code": "custom",
-          "message": "First issue",
-          "path": []
-        },
-        {
-          "code": "custom",
-          "path": [],
-          "message": "Second issue"
-        }
-      ]],
+        "issues": [
+          {
+            "code": "custom",
+            "message": "First issue",
+            "path": [],
+          },
+          {
+            "code": "custom",
+            "message": "Second issue",
+            "path": [],
+          },
+        ],
         "success": false,
       }
     `);
@@ -289,13 +289,13 @@ describe("superRefine functionality", () => {
 
     expect(explicitContinueFalse.safeParse("test")).toMatchInlineSnapshot(`
       {
-        "error": [ZodError: [
-        {
-          "code": "custom",
-          "message": "First issue",
-          "path": []
-        }
-      ]],
+        "issues": [
+          {
+            "code": "custom",
+            "message": "First issue",
+            "path": [],
+          },
+        ],
         "success": false,
       }
     `);
@@ -308,18 +308,18 @@ describe("superRefine functionality", () => {
 
     expect(multipleInSame.safeParse("test")).toMatchInlineSnapshot(`
       {
-        "error": [ZodError: [
-        {
-          "code": "custom",
-          "message": "First",
-          "path": []
-        },
-        {
-          "code": "custom",
-          "message": "Second",
-          "path": []
-        }
-      ]],
+        "issues": [
+          {
+            "code": "custom",
+            "message": "First",
+            "path": [],
+          },
+          {
+            "code": "custom",
+            "message": "Second",
+            "path": [],
+          },
+        ],
         "success": false,
       }
     `);
@@ -638,27 +638,27 @@ test("when", () => {
 
   expect(schema.safeParse(undefined)).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "object",
-        "code": "invalid_type",
-        "path": [],
-        "message": "Invalid input: expected object, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "object",
+          "message": "Invalid input: expected object, received undefined",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
   expect(schema.safeParse(null)).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "object",
-        "code": "invalid_type",
-        "path": [],
-        "message": "Invalid input: expected object, received null"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "object",
+          "message": "Invalid input: expected object, received null",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
@@ -670,18 +670,18 @@ test("when", () => {
     })
   ).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "origin": "string",
-        "code": "too_small",
-        "minimum": 8,
-        "inclusive": true,
-        "path": [
-          "password"
-        ],
-        "message": "Too small: expected string to have >=8 characters"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "too_small",
+          "inclusive": true,
+          "message": "Too small: expected string to have >=8 characters",
+          "minimum": 8,
+          "origin": "string",
+          "path": [
+            "password",
+          ],
+        },
+      ],
       "success": false,
     }
   `);
@@ -694,26 +694,26 @@ test("when", () => {
     })
   ).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "origin": "string",
-        "code": "too_small",
-        "minimum": 8,
-        "inclusive": true,
-        "path": [
-          "password"
-        ],
-        "message": "Too small: expected string to have >=8 characters"
-      },
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [
-          "other"
-        ],
-        "message": "Invalid input: expected string, received number"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "too_small",
+          "inclusive": true,
+          "message": "Too small: expected string to have >=8 characters",
+          "minimum": 8,
+          "origin": "string",
+          "path": [
+            "password",
+          ],
+        },
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received number",
+          "path": [
+            "other",
+          ],
+        },
+      ],
       "success": false,
     }
   `);

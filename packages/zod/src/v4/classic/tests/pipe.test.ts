@@ -40,13 +40,13 @@ test("continue on non-fatal errors", () => {
 
   expect(schema.safeParse("4321")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "path": [],
-        "message": "A"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "A",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
@@ -63,13 +63,13 @@ test("break on fatal errors", () => {
 
   expect(schema.safeParse("4321")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "path": [],
-        "message": "A"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "A",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);

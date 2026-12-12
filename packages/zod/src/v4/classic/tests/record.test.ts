@@ -46,31 +46,31 @@ test("enum exhaustiveness", () => {
 
   expect(schema.safeParse({ Tuna: "asdf", Salmon: "asdf", Trout: "asdf" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "unrecognized_keys",
-        "keys": [
-          "Trout"
-        ],
-        "path": [],
-        "message": "Unrecognized key: \\"Trout\\""
-      }
-    ]],
+      "issues": [
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "Trout",
+          ],
+          "message": "Unrecognized key: "Trout"",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
   expect(schema.safeParse({ Tuna: "asdf" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [
-          "Salmon"
-        ],
-        "message": "Invalid input: expected string, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [
+            "Salmon",
+          ],
+        },
+      ],
       "success": false,
     }
   `);
@@ -123,46 +123,46 @@ test("typescript enum exhaustiveness", () => {
 
   expect(schema.safeParse({ [BigFish.Tuna]: "asdf", [BigFish.Salmon]: "asdf", Trout: "asdf" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "unrecognized_keys",
-        "keys": [
-          "Trout"
-        ],
-        "path": [],
-        "message": "Unrecognized key: \\"Trout\\""
-      }
-    ]],
+      "issues": [
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "Trout",
+          ],
+          "message": "Unrecognized key: "Trout"",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
   expect(schema.safeParse({ [BigFish.Tuna]: "asdf" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [
-          "Shark"
-        ],
-        "message": "Invalid input: expected string, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [
+            "Shark",
+          ],
+        },
+      ],
       "success": false,
     }
   `);
   expect(schema.safeParse({ [BigFish.Salmon]: "asdf" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [
-          0
-        ],
-        "message": "Invalid input: expected string, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [
+            0,
+          ],
+        },
+      ],
       "success": false,
     }
   `);
@@ -178,39 +178,39 @@ test("literal exhaustiveness", () => {
 
   expect(schema.safeParse({ Tuna: "asdf", Salmon: "asdf", 21: "asdf", Trout: "asdf" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "unrecognized_keys",
-        "keys": [
-          "Trout"
-        ],
-        "path": [],
-        "message": "Unrecognized key: \\"Trout\\""
-      }
-    ]],
+      "issues": [
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "Trout",
+          ],
+          "message": "Unrecognized key: "Trout"",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
   expect(schema.safeParse({ Tuna: "asdf" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [
-          "Salmon"
-        ],
-        "message": "Invalid input: expected string, received undefined"
-      },
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [
-          21
-        ],
-        "message": "Invalid input: expected string, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [
+            "Salmon",
+          ],
+        },
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [
+            21,
+          ],
+        },
+      ],
       "success": false,
     }
   `);
@@ -225,31 +225,31 @@ test("pipe exhaustiveness", () => {
 
   expect(schema.safeParse({ Tuna: "asdf", Salmon: "asdf", Trout: "asdf" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "unrecognized_keys",
-        "keys": [
-          "Trout"
-        ],
-        "path": [],
-        "message": "Unrecognized key: \\"Trout\\""
-      }
-    ]],
+      "issues": [
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "Trout",
+          ],
+          "message": "Unrecognized key: "Trout"",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
   expect(schema.safeParse({ Tuna: "asdf" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [
-          "Salmon"
-        ],
-        "message": "Invalid input: expected string, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [
+            "Salmon",
+          ],
+        },
+      ],
       "success": false,
     }
   `);
@@ -265,39 +265,39 @@ test("union exhaustiveness", () => {
 
   expect(schema.safeParse({ Tuna: "asdf", Salmon: "asdf", 21: "asdf", Trout: "asdf" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "unrecognized_keys",
-        "keys": [
-          "Trout"
-        ],
-        "path": [],
-        "message": "Unrecognized key: \\"Trout\\""
-      }
-    ]],
+      "issues": [
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "Trout",
+          ],
+          "message": "Unrecognized key: "Trout"",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
   expect(schema.safeParse({ Tuna: "asdf" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [
-          "Salmon"
-        ],
-        "message": "Invalid input: expected string, received undefined"
-      },
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [
-          21
-        ],
-        "message": "Invalid input: expected string, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [
+            "Salmon",
+          ],
+        },
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [
+            21,
+          ],
+        },
+      ],
       "success": false,
     }
   `);
@@ -342,23 +342,23 @@ test("surfaces key schema refinement failures as invalid_key", () => {
 
   expect(schema.safeParse({ a: "ok", b: "nope" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "invalid_key",
-        "origin": "record",
-        "issues": [
-          {
-            "code": "custom",
-            "path": [],
-            "message": "only 'a' is allowed"
-          }
-        ],
-        "path": [
-          "b"
-        ],
-        "message": "Invalid key in record"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_key",
+          "issues": [
+            {
+              "code": "custom",
+              "message": "only 'a' is allowed",
+              "path": [],
+            },
+          ],
+          "message": "Invalid key in record",
+          "origin": "record",
+          "path": [
+            "b",
+          ],
+        },
+      ],
       "success": false,
     }
   `);
@@ -375,14 +375,14 @@ test("string record parse - pass", () => {
   expect(schema.safeParse({ asdf: 1234 }).success).toEqual(false);
   expect(schema.safeParse("asdf")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "record",
-        "code": "invalid_type",
-        "path": [],
-        "message": "Invalid input: expected record, received string"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "record",
+          "message": "Invalid input: expected record, received string",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
@@ -593,16 +593,16 @@ test("partialRecord with z.literal([key, ...])", () => {
   // Should fail with unrecognized key, error checked via inline snapshot
   expect(schema.safeParse({ foo: "bar" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "unrecognized_keys",
-        "keys": [
-          "foo"
-        ],
-        "path": [],
-        "message": "Unrecognized key: \\"foo\\""
-      }
-    ]],
+      "issues": [
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "foo",
+          ],
+          "message": "Unrecognized key: "foo"",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
@@ -736,16 +736,16 @@ test("object with looseRecord index signature", () => {
   // Invalid: missing required property
   expect(schema.safeParse({ "label:en": "Purple" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [
-          "label"
-        ],
-        "message": "Invalid input: expected string, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [
+            "label",
+          ],
+        },
+      ],
       "success": false,
     }
   `);
@@ -753,16 +753,16 @@ test("object with looseRecord index signature", () => {
   // Invalid: pattern key with wrong value type
   expect(schema.safeParse({ label: "Purple", "label:en": 123 })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [
-          "label:en"
-        ],
-        "message": "Invalid input: expected string, received number"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received number",
+          "path": [
+            "label:en",
+          ],
+        },
+      ],
       "success": false,
     }
   `);

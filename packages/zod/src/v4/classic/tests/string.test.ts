@@ -98,16 +98,16 @@ test("includes with string error message", () => {
 
   expect(schema.safeParse("this is invalid")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "origin": "string",
-        "code": "invalid_format",
-        "format": "includes",
-        "includes": "test",
-        "path": [],
-        "message": "must contain test"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_format",
+          "format": "includes",
+          "includes": "test",
+          "message": "must contain test",
+          "origin": "string",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);

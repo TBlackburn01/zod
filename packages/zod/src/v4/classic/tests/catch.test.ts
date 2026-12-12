@@ -392,14 +392,14 @@ test("direction-aware catch", () => {
   // Reverse direction (encode): catch should NOT be applied, invalid value should fail validation
   expect(z.safeEncode(schema, 123 as any)).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [],
-        "message": "Invalid input: expected string, received number"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received number",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);

@@ -41,31 +41,31 @@ test("z.stringFormat", () => {
 
   expect(a.safeParse("asdf")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "invalid_format",
-        "format": "creditCard",
-        "path": [],
-        "message": "Invalid credit card number"
-      },
-      {
-        "code": "custom",
-        "path": [],
-        "message": "Also bad"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_format",
+          "format": "creditCard",
+          "message": "Invalid credit card number",
+          "path": [],
+        },
+        {
+          "code": "custom",
+          "message": "Also bad",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
   expect(a.safeParse("1234-5678-9012-3456")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "path": [],
-        "message": "Also bad"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "Also bad",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
@@ -80,26 +80,26 @@ test("z.stringFormat", () => {
 
   expect(b.safeParse("asdf")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "invalid_format",
-        "format": "creditCard",
-        "path": [],
-        "message": "Invalid credit card number"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_format",
+          "format": "creditCard",
+          "message": "Invalid credit card number",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
   expect(b.safeParse("1234-5678-9012-3456")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "path": [],
-        "message": "Also bad"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "Also bad",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);

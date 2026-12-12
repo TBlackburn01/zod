@@ -328,13 +328,13 @@ test("optional with check", () => {
   // this correctly fails
   expect(baseSchema.safeParse(undefined)).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "message": "message",
-        "path": []
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "message",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
@@ -345,15 +345,15 @@ test("optional with check", () => {
 
   expect(schemaObject.safeParse({ date: undefined })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "message": "message",
-        "path": [
-          "date"
-        ]
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "message",
+          "path": [
+            "date",
+          ],
+        },
+      ],
       "success": false,
     }
   `);

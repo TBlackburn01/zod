@@ -127,14 +127,14 @@ test("direction-aware prefault", () => {
   // Reverse direction (encode): prefault should NOT be applied, undefined should fail validation
   expect(z.safeEncode(schema, undefined as any)).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [],
-        "message": "Invalid input: expected string, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);

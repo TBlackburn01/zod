@@ -33,63 +33,63 @@ test("types", () => {
 test("failing validations", () => {
   expect(minCheck.safeParse(new File(["1234"], "test.txt"))).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "origin": "file",
-        "code": "too_small",
-        "minimum": 5,
-        "inclusive": true,
-        "path": [],
-        "message": "Too small: expected file to have >=5 bytes"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "too_small",
+          "inclusive": true,
+          "message": "Too small: expected file to have >=5 bytes",
+          "minimum": 5,
+          "origin": "file",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
   expect(maxCheck.safeParse(new File(["123456789"], "test.txt"))).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "origin": "file",
-        "code": "too_big",
-        "maximum": 8,
-        "inclusive": true,
-        "path": [],
-        "message": "Too big: expected file to have <=8 bytes"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "too_big",
+          "inclusive": true,
+          "maximum": 8,
+          "message": "Too big: expected file to have <=8 bytes",
+          "origin": "file",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
   expect(mimeCheck.safeParse(new File([""], "test.csv"))).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "invalid_value",
-        "values": [
-          "text/plain",
-          "application/json"
-        ],
-        "path": [],
-        "message": "Invalid option: expected one of \\"text/plain\\"|\\"application/json\\""
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_value",
+          "message": "Invalid option: expected one of "text/plain"|"application/json"",
+          "path": [],
+          "values": [
+            "text/plain",
+            "application/json",
+          ],
+        },
+      ],
       "success": false,
     }
   `);
   expect(mimeCheck.safeParse(new File([""], "test.csv", { type: "text/csv" }))).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "invalid_value",
-        "values": [
-          "text/plain",
-          "application/json"
-        ],
-        "path": [],
-        "message": "Invalid option: expected one of \\"text/plain\\"|\\"application/json\\""
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_value",
+          "message": "Invalid option: expected one of "text/plain"|"application/json"",
+          "path": [],
+          "values": [
+            "text/plain",
+            "application/json",
+          ],
+        },
+      ],
       "success": false,
     }
   `);

@@ -121,15 +121,15 @@ test("non-aborted errors", () => {
 
   expect(res).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "path": [
-          "endDate"
-        ],
-        "message": "startDate and endDate must be different"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "startDate and endDate must be different",
+          "path": [
+            "endDate",
+          ],
+        },
+      ],
       "success": false,
     }
   `);
@@ -140,41 +140,41 @@ test("surface continuable errors only if they exist", () => {
 
   expect(schema.safeParse("asdf")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "invalid_union",
-        "errors": [
-          [
-            {
-              "expected": "boolean",
-              "code": "invalid_type",
-              "path": [],
-              "message": "Invalid input: expected boolean, received string"
-            }
+      "issues": [
+        {
+          "code": "invalid_union",
+          "errors": [
+            [
+              {
+                "code": "invalid_type",
+                "expected": "boolean",
+                "message": "Invalid input: expected boolean, received string",
+                "path": [],
+              },
+            ],
+            [
+              {
+                "code": "invalid_format",
+                "format": "uuid",
+                "message": "Invalid UUID",
+                "origin": "string",
+                "path": [],
+                "pattern": "/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/",
+              },
+            ],
+            [
+              {
+                "code": "invalid_format",
+                "format": "jwt",
+                "message": "Invalid JWT",
+                "path": [],
+              },
+            ],
           ],
-          [
-            {
-              "origin": "string",
-              "code": "invalid_format",
-              "format": "uuid",
-              "pattern": "/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/",
-              "path": [],
-              "message": "Invalid UUID"
-            }
-          ],
-          [
-            {
-              "code": "invalid_format",
-              "format": "jwt",
-              "path": [],
-              "message": "Invalid JWT"
-            }
-          ]
-        ],
-        "path": [],
-        "message": "Invalid input"
-      }
-    ]],
+          "message": "Invalid input",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);

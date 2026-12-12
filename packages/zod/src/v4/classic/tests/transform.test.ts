@@ -47,13 +47,13 @@ test("transform ctx.addIssue with parseAsync", async () => {
 
   expect(result).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "message": "asdf is not one of our allowed strings",
-        "path": []
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "asdf is not one of our allowed strings",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
@@ -266,18 +266,18 @@ test("do not continue by default", () => {
     .pipe(z.number() as any);
   expect(A.safeParse("asdf")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "message": "custom error",
-        "path": []
-      },
-      {
-        "code": "custom",
-        "message": "custom error",
-        "path": []
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "custom error",
+          "path": [],
+        },
+        {
+          "code": "custom",
+          "message": "custom error",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
@@ -300,18 +300,18 @@ test("do not continue by default", () => {
     .pipe(z.number() as any);
   expect(B.safeParse("asdf")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "message": "custom error",
-        "path": []
-      },
-      {
-        "code": "custom",
-        "message": "custom error",
-        "path": []
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "custom error",
+          "path": [],
+        },
+        {
+          "code": "custom",
+          "message": "custom error",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
@@ -336,18 +336,18 @@ test("do not continue by default", () => {
     .pipe(z.number() as any);
   expect(C.safeParse("asdf")).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "message": "custom error",
-        "path": []
-      },
-      {
-        "code": "custom",
-        "message": "custom error",
-        "path": []
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "custom error",
+          "path": [],
+        },
+        {
+          "code": "custom",
+          "message": "custom error",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);

@@ -519,14 +519,14 @@ test("codec with overwrites", () => {
   // @ts-expect-error
   expect(z.safeEncode(A, Symbol("a"))).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [],
-        "message": "Invalid input: expected string, received symbol"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received symbol",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);

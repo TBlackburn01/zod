@@ -10,14 +10,14 @@ test("nonoptional", () => {
   expect(result.success).toBe(false);
   expect(result).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [],
-        "message": "Invalid input: expected string, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
@@ -32,14 +32,14 @@ test("nonoptional with default", () => {
   expect(result.success).toBe(false);
   expect(result).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "invalid_type",
-        "expected": "nonoptional",
-        "path": [],
-        "message": "Invalid input: expected nonoptional, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "nonoptional",
+          "message": "Invalid input: expected nonoptional, received undefined",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);

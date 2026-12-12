@@ -152,36 +152,36 @@ test("nested prefault/default", () => {
 
   expect(obj.safeParse({ a: "f", b: "f", c: "f", d: "f" })).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "code": "custom",
-        "path": [
-          "a"
-        ],
-        "message": "Invalid input"
-      },
-      {
-        "code": "custom",
-        "path": [
-          "b"
-        ],
-        "message": "Invalid input"
-      },
-      {
-        "code": "custom",
-        "path": [
-          "c"
-        ],
-        "message": "Invalid input"
-      },
-      {
-        "code": "custom",
-        "path": [
-          "d"
-        ],
-        "message": "Invalid input"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "custom",
+          "message": "Invalid input",
+          "path": [
+            "a",
+          ],
+        },
+        {
+          "code": "custom",
+          "message": "Invalid input",
+          "path": [
+            "b",
+          ],
+        },
+        {
+          "code": "custom",
+          "message": "Invalid input",
+          "path": [
+            "c",
+          ],
+        },
+        {
+          "code": "custom",
+          "message": "Invalid input",
+          "path": [
+            "d",
+          ],
+        },
+      ],
       "success": false,
     }
   `);
@@ -395,14 +395,14 @@ test("direction-aware defaults", () => {
   `);
   expect(z.safeEncode(schema, undefined as any)).toMatchInlineSnapshot(`
     {
-      "error": [ZodError: [
-      {
-        "expected": "string",
-        "code": "invalid_type",
-        "path": [],
-        "message": "Invalid input: expected string, received undefined"
-      }
-    ]],
+      "issues": [
+        {
+          "code": "invalid_type",
+          "expected": "string",
+          "message": "Invalid input: expected string, received undefined",
+          "path": [],
+        },
+      ],
       "success": false,
     }
   `);
